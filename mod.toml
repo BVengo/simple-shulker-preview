@@ -6,7 +6,7 @@ group = "dev.bvengo"
 version = "2.6.0"
 
 [targets]
-minecraft = ["26.3"]
+minecraft = ["26.1", "26.2", "26.3"]
 loaders = ["fabric"]
 vcs = "26.3-fabric"
 
@@ -16,8 +16,14 @@ fabric_api = true
 modmenu = true
 yacl = true
 
+[compatibility."26.1"]
+minecraft = ">=26.1 <=26.1.2"
+
+[compatibility."26.2"]
+minecraft = "26.2"
+
 [compatibility."26.3"]
-fabric = ">=26.3 <26.4"
+minecraft = "26.3"
 
 [packaging]
 licence_file = "LICENSE.md"

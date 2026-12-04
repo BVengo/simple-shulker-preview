@@ -39,8 +39,8 @@ To further discuss or get notifications of new updates, check out my [Discord](h
 
 ## Building
 
-Use Java 25 and the Gradle wrapper. Build the declared 26.3 Fabric target with an
-explicit ModKit 0.1.0 source checkout:
+Use Java 25 and the Gradle wrapper. Build the 26.1, 26.2 and 26.3 Fabric
+baselines with an explicit ModKit 0.1.0 source checkout:
 
 ```sh
 ./gradlew -Pmodkit.includeBuild=/path/to/bvengo-modkit -Pmodcore.artifacts=/path/to/bvengo-modcore/build/libs buildAll
