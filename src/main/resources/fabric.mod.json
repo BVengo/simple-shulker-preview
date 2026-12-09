@@ -34,11 +34,11 @@
   },
   "mixins": ["simpleshulkerpreview.mixins.json"],
   "depends": {
-    "fabricloader": ">=0.19.5",
-    "minecraft": [">=26.3", "<26.4"],
+    "fabricloader": ">=0.20.1",
+    "minecraft": [">=26.4", "<26.5"],
     "java": ">=25",
     "fabric-api": "*",
-    "yet_another_config_lib_v3": ">=3.9.7"
+    "yet_another_config_lib_v3": ">=3.9.12"
   },
   "recommends": {
     "modmenu": "*"
