@@ -6,9 +6,9 @@ group = "dev.bvengo"
 version = "2.6.0"
 
 [targets]
-minecraft = ["26.1", "26.2", "26.3"]
+minecraft = ["26.1", "26.2", "26.3", "26.4"]
 loaders = ["fabric"]
-vcs = "26.3-fabric"
+vcs = "26.4-fabric"
 
 [dependencies]
 modcore = true
@@ -24,6 +24,9 @@ minecraft = "26.2"
 
 [compatibility."26.3"]
 minecraft = "26.3"
+
+[compatibility."26.4"]
+minecraft = "26.4"
 
 [packaging]
 licence_file = "LICENSE.md"

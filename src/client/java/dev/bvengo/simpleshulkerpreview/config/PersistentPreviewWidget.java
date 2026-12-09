@@ -83,8 +83,14 @@ public class PersistentPreviewWidget extends AbstractWidget {
     }
 
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor graphics,
+    //? if >=26.4 {
+    public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+    //?} else {
+    /*public void extractWidgetRenderState(GuiGraphicsExtractor graphics,
                                          int mouseX, int mouseY, float delta) {
+    *///?}
         int x0 = getX(), y0 = getY(), w = getWidth(), h = getHeight();
 
         // ── Check hover/focus on options list to toggle showing Bundle vs Shulker ────
