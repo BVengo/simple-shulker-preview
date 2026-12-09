@@ -20,7 +20,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.component.BundleContents;
 import net.minecraft.world.item.component.ItemContainerContents;
 
 import java.util.ArrayList;
@@ -82,8 +81,9 @@ public class PersistentPreviewWidget extends AbstractWidget {
     }
 
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor graphics,
-                                         int mouseX, int mouseY, float delta) {
+    public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
+
         int x0 = getX(), y0 = getY(), w = getWidth(), h = getHeight();
 
         // ── Check hover/focus on options list to toggle showing Bundle vs Shulker ────
