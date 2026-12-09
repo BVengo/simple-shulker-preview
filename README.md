@@ -36,3 +36,32 @@ Contributions and suggestions are always welcome! Please limit all issues to onl
 
 
 To further discuss or get notifications of new updates, check out my [Discord](https://discord.gg/gyTa5v7kKk). If you like what I do, consider supporting me on Ko-Fi! [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/C0C7DZ3FB)
+
+## Building
+
+Use Java 25 and the Gradle wrapper. Build the 26.1, 26.2, 26.3 and 26.4 Fabric
+baselines with an explicit ModKit 0.1.0 source checkout:
+
+```sh
+./gradlew -Pmodkit.includeBuild=/path/to/bvengo-modkit -Pmodcore.artifacts=/path/to/bvengo-modcore/build/libs buildAll
+```
+
+Alternatively, use `-Pmodkit.repository=file:///path/to/maven-repository` with a
+repository containing ModKit 0.1.0. Collected JARs are in `build/libs`.
+
+Java packages and the Maven group use `dev.bvengo`. The Maven artifact ID remains
+`simpleshulkerpreview`. Integrations must use the updated package names and group.
+
+## Shared rendering and UI
+
+This mod requires BVengo ModCore 0.1.x, installed separately. Use the combined
+ModCore JAR for your Minecraft version. The 26.1 JAR also covers 26.1.1 and
+26.1.2. Separate JARs cover 26.2, 26.3 and 26.4.
+Build ModCore first, then build this mod with:
+
+```sh
+./gradlew -Pmodkit.includeBuild=../bvengo-modkit -Pmodcore.artifacts=../bvengo-modcore/build/libs buildAll
+```
+
+Use the ModKit and ModCore source revisions pinned in `.github/workflows/build.yml`
+for a matching source build.

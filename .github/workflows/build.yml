@@ -1,0 +1,12 @@
+name: build
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    uses: BVengo/bvengo-modkit/.github/workflows/consumer-build.yml@ba2845d20befdda587b5f7e50c9801e3683a3e15
+    with:
+      modkit-ref: ba2845d20befdda587b5f7e50c9801e3683a3e15
+      modcore-ref: 3d997a392368b69f8701378e90d286f836aee8a8
