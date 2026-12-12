@@ -5,7 +5,6 @@ import com.bvengo.simpleshulkerpreview.compat.BundleCompat;
 import com.bvengo.simpleshulkerpreview.config.CustomNameOption;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.BundleContents;
 import net.minecraft.world.item.component.ItemContainerContents;
@@ -70,7 +69,7 @@ public class ContainerManager {
 
         // Cap the capacity at 1, in case unsupported large containers are used without using the configs to
         // modify inventory sizes
-        return Mth.clamp(capacity, 0.0f, 1.0f);
+        return Math.clamp(capacity, 0.0f, 1.0f);
     }
 
     public boolean isSupported() {
