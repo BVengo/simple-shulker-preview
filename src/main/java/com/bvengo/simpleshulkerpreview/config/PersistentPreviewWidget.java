@@ -82,6 +82,10 @@ public class PersistentPreviewWidget extends AbstractWidget {
     }
 
     @Override
+    public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+        extractWidgetRenderState(graphics, RenderCompat.getMouseX(graphics), RenderCompat.getMouseY(graphics), 0.0f);
+    }
+
     public void extractWidgetRenderState(GuiGraphicsExtractor graphics,
                                          int mouseX, int mouseY, float delta) {
         int x0 = getX(), y0 = getY(), w = getWidth(), h = getHeight();

@@ -7,7 +7,6 @@
   "description": "Display a configurable icon indicating the contents of a shulker box, as well as a capacity bar.",
   "authors": ["BVengo"],
   "contributors": [
-    "mfishma",
     "EvModder",
     "Meshiest",
     "MordorsElite",
@@ -19,7 +18,7 @@
     "theendercore",
     "Wyne10",
     "Boden-C",
-    "Fitchmn"
+    "FitchWorks"
   ],
   "contact": {
     "homepage": "https://www.curseforge.com/minecraft/mc-mods/simple-shulker-preview/",
@@ -35,7 +34,7 @@
   "mixins": ["simpleshulkerpreview.mixins.json"],
   "depends": {
     "fabricloader": ">=0.19.5",
-    "minecraft": [">=26.3", "<26.4"],
+    "minecraft": ">=26.2 <26.5",
     "java": ">=25",
     "fabric-api": "*",
     "yet_another_config_lib_v3": ">=3.9.7"
