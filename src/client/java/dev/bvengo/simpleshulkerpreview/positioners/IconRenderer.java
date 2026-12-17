@@ -1,7 +1,7 @@
 package dev.bvengo.simpleshulkerpreview.positioners;
 
 import dev.bvengo.simpleshulkerpreview.SimpleShulkerPreviewMod;
-import dev.bvengo.modcore.client.render.ItemIconRenderer;
+import dev.bvengo.simpleshulkerpreview.client.render.ItemIconRenderer;
 import dev.bvengo.simpleshulkerpreview.config.IconPositionOptions;
 import dev.bvengo.simpleshulkerpreview.container.ContainerManager;
 import net.minecraft.client.gui.GuiGraphicsExtractor;

@@ -5,14 +5,13 @@ import com.google.gson.FieldNamingPolicy;
 import dev.isxander.yacl3.config.v2.api.ConfigClassHandler;
 import dev.isxander.yacl3.config.v2.api.SerialEntry;
 import dev.isxander.yacl3.config.v2.api.serializer.GsonConfigSerializerBuilder;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.resources.Identifier;
 
 public class ConfigOptions {
     public static final ConfigClassHandler<ConfigOptions> HANDLER = ConfigClassHandler.createBuilder(ConfigOptions.class)
             .id(Identifier.tryParse(SimpleShulkerPreviewMod.MOD_ID + ":config"))
             .serializer(config -> GsonConfigSerializerBuilder.create(config)
-                    .setPath(FabricLoader.getInstance().getConfigDir().resolve("simpleshulkerpreview.json"))
+                    .setPath(SimpleShulkerPreviewMod.configPath())
                     // YACL resolves top-level keys itself by field name, but hands nested objects
                     // straight to Gson, whose default naming policy is LOWER_CASE_WITH_UNDERSCORES.
                     // Without this, every nested setting silently falls back to its default.

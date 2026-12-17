@@ -1,5 +1,7 @@
 package dev.bvengo.simpleshulkerpreview.config;
 
+import dev.bvengo.simpleshulkerpreview.mixin.ScreenAccessor;
+
 import dev.bvengo.simpleshulkerpreview.SimpleShulkerPreviewMod;
 import dev.isxander.yacl3.api.*;
 import dev.isxander.yacl3.api.controller.*;
@@ -338,9 +340,13 @@ public class YaclScreenBuilder {
                         previewHolder[0] = previewBox;
 
                         // Put at index 0 so preview renders behind description text on first load and across tab switches
-                        var widgets = net.fabricmc.fabric.api.client.screen.v1.Screens.getWidgets(screen);
-                        if (!widgets.contains(previewBox)) {
-                            widgets.add(0, previewBox);
+                        if (!screen.children().contains(previewBox)) {
+                            ScreenAccessor accessor = (ScreenAccessor) screen;
+                            accessor.simpleshulkerpreview$addWidget(previewBox);
+
+                            var renderables = accessor.simpleshulkerpreview$renderables();
+                            renderables.remove(previewBox);
+                            renderables.add(0, previewBox);
                         }
                     });
         }).generateScreen(parent);

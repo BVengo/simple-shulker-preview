@@ -2,13 +2,6 @@ plugins {
     id 'dev.bvengo.modkit.target'
 }
 
-// Preserve the existing archive names and Maven artifact ID.
-modkit.archiveName = 'simpleshulkerpreview'
-
-publishing.publications.named('mavenJava') {
-    artifactId = 'simpleshulkerpreview'
-}
-
 // Retain the existing dependency scopes and exclusions from the shared declarations.
 def clientDependencies = configurations.clientImplementation.dependencies
 def integrations = clientDependencies.findAll {

@@ -11,8 +11,8 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
-import dev.bvengo.modcore.client.render.GuiSprites;
-import dev.bvengo.modcore.client.render.ItemIconRenderer;
+import dev.bvengo.simpleshulkerpreview.client.render.GuiSprites;
+import dev.bvengo.simpleshulkerpreview.client.render.ItemIconRenderer;
 import dev.bvengo.simpleshulkerpreview.compat.BundleCompat;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -152,7 +152,7 @@ public class PersistentPreviewWidget extends AbstractWidget {
         if (!config.disableMod) {
             ContainerManager containerManager = new ContainerManager(containerStack);
 
-            // Icon overlay (delegates to IconRenderer and ModCore)
+            // Icon overlay (delegates to IconRenderer)
             if (config.showPreviewIcon) {
                 ItemStack displayStack = containerManager.getDisplayStack();
                 if (displayStack != null) {

@@ -7,12 +7,12 @@ version = "2.6.0"
 
 [targets]
 minecraft = ["26.1", "26.2", "26.3", "26.4"]
-loaders = ["fabric"]
+loaders = ["fabric", "neoforge"]
 vcs = "26.4-fabric"
 
 [dependencies]
-modcore = true
 fabric_api = true
+annotations = { loaders = ["neoforge"] }
 modmenu = true
 yacl = true
 
@@ -26,7 +26,7 @@ minecraft = "26.2"
 minecraft = "26.3"
 
 [compatibility."26.4"]
-minecraft = "26.4"
+minecraft = ">=26.4 <=26.4.1"
 
 [packaging]
 licence_file = "LICENSE.md"
@@ -50,11 +50,10 @@ sources = "https://github.com/BVengo/simple-shulker-preview"
 issues = "https://github.com/BVengo/simple-shulker-preview/issues"
 
 [metadata.entrypoints]
-client = ["dev.bvengo.simpleshulkerpreview.SimpleShulkerPreviewMod"]
+client = ["dev.bvengo.simpleshulkerpreview.FabricSimpleShulkerPreview"]
 modmenu = ["dev.bvengo.simpleshulkerpreview.ModMenuIntegration"]
 
 [metadata.fabric.depends]
-bvengomodcore = ">=0.1.0 <0.2.0"
 fabric-api = "*"
 yet_another_config_lib_v3 = ">=3.9.7"
 
@@ -69,4 +68,7 @@ update_checker = true
 
 [metadata.mixins]
 package = "dev.bvengo.simpleshulkerpreview.mixin"
-client = ["DrawContextMixin"]
+client = ["DrawContextMixin", "ScreenAccessor"]
+
+[metadata.neoforge.depends]
+yet_another_config_lib_v3 = "[3.9.7,)"
