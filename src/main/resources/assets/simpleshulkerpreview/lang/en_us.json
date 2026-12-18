@@ -79,5 +79,17 @@
 	"config.simpleshulkerpreview.minStackCount.tooltip": "Minimum number of partial stacks required for an icon to be displayed. Multiplier of minimum stack size.",
 	"config.simpleshulkerpreview.shulkerInventoryRows.tooltip": "For modded shulker boxes with custom sizes. This helps correctly calculate the capacity bar's fill percentage.",
 	"config.simpleshulkerpreview.shulkerInventoryCols.tooltip": "For modded shulker boxes with custom sizes. This helps correctly calculate the capacity bar's fill percentage.",
-	"config.simpleshulkerpreview.ingameOnly": "In-game preview only"
+	"config.simpleshulkerpreview.ingameOnly": "In-game preview only",
+	"config.simpleshulkerpreview.translateX.overrideBundle": "X Offset",
+	"config.simpleshulkerpreview.translateX.overrideBundle.tooltip": "The horizontal offset of the icon, from left to right.",
+	"config.simpleshulkerpreview.translateX.overrideStacked": "X Offset",
+	"config.simpleshulkerpreview.translateX.overrideStacked.tooltip": "The horizontal offset of the icon, from left to right.",
+	"config.simpleshulkerpreview.translateY.overrideBundle": "Y Offset",
+	"config.simpleshulkerpreview.translateY.overrideBundle.tooltip": "The vertical offset of the icon, from top to bottom.",
+	"config.simpleshulkerpreview.translateY.overrideStacked": "Y Offset",
+	"config.simpleshulkerpreview.translateY.overrideStacked.tooltip": "The vertical offset of the icon, from top to bottom.",
+	"config.simpleshulkerpreview.scale.overrideBundle": "Scale",
+	"config.simpleshulkerpreview.scale.overrideBundle.tooltip": "Scale of the icon.",
+	"config.simpleshulkerpreview.scale.overrideStacked": "Scale",
+	"config.simpleshulkerpreview.scale.overrideStacked.tooltip": "Scale of the icon."
 }

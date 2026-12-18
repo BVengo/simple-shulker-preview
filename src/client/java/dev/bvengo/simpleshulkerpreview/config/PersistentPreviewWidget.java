@@ -3,16 +3,13 @@ package dev.bvengo.simpleshulkerpreview.config;
 import dev.bvengo.simpleshulkerpreview.container.ContainerManager;
 import dev.bvengo.simpleshulkerpreview.positioners.CapacityBarRenderer;
 import dev.bvengo.simpleshulkerpreview.positioners.IconRenderer;
-import dev.isxander.yacl3.api.Option;
-import dev.isxander.yacl3.gui.OptionListWidget;
-import dev.isxander.yacl3.gui.YACLScreen;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
-import dev.bvengo.simpleshulkerpreview.client.render.GuiSprites;
-import dev.bvengo.simpleshulkerpreview.client.render.ItemIconRenderer;
+import dev.bvengo.modcore.client.render.GuiSprites;
+import dev.bvengo.modcore.client.render.ItemIconRenderer;
 import dev.bvengo.simpleshulkerpreview.compat.BundleCompat;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -21,13 +18,11 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.component.BundleContents;
 import net.minecraft.world.item.component.ItemContainerContents;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
-import java.util.Set;
+import java.util.function.BooleanSupplier;
 
 /**
  * A preview widget that renders a scaled inventory slot showing exactly how the
@@ -40,16 +35,12 @@ import java.util.Set;
  * For the <b>capacity bar</b>, the widget delegates to the mod's own
  * {@link CapacityBarRenderer} which handles all four fill directions.
  * <p>
- * When {@link #setShowBundle(boolean)} is set to {@code true} (e.g. when the
- * user enables "Override Bundle Icon Position"), the preview switches from a
- * shulker box to a bundle item.
+ * The owning screen selects a bundle preview when a bundle setting is active.
  */
 public class PersistentPreviewWidget extends AbstractWidget {
     private final ConfigOptions config;
     private final int renderScale;
-    private boolean showBundle = false;
-    private Set<Option<?>> bundleOptions = Collections.emptySet();
-    private YACLScreen yaclScreen;
+    private BooleanSupplier bundlePreview = () -> false;
 
     private static final int ITEM_SIZE    = 16;
     private static final int SLOT_PADDING =  1;
@@ -67,64 +58,28 @@ public class PersistentPreviewWidget extends AbstractWidget {
         this.renderScale = renderScale;
     }
 
-    /** Set the YACLScreen reference for active category and option state lookups. */
-    public void setYaclScreen(YACLScreen yaclScreen) {
-        this.yaclScreen = yaclScreen;
-    }
-
-    /** Set the set of options that trigger bundle preview when hovered or focused. */
-    public void setBundleOptions(Set<Option<?>> bundleOptions) {
-        this.bundleOptions = bundleOptions;
-    }
-
-    /** Switch the preview between shulker box (false) and bundle (true). */
-    public void setShowBundle(boolean showBundle) {
-        this.showBundle = showBundle;
+    /** Supplies bundle selection from the owning screen's hovered or focused setting. */
+    public void setBundlePreview(BooleanSupplier bundlePreview) {
+        this.bundlePreview = bundlePreview;
     }
 
     @Override
     //? if >=26.4 {
     public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
-        int mouseX = graphics.mouseX();
-        int mouseY = graphics.mouseY();
     //?} else {
     /*public void extractWidgetRenderState(GuiGraphicsExtractor graphics,
                                          int mouseX, int mouseY, float delta) {
     *///?}
         int x0 = getX(), y0 = getY(), w = getWidth(), h = getHeight();
 
-        // ── Check hover/focus on options list to toggle showing Bundle vs Shulker ────
-        if (this.yaclScreen != null) {
-            if (this.yaclScreen.tabNavigationBar != null && this.yaclScreen.tabNavigationBar.getTabManager().getCurrentTab() instanceof YACLScreen.CategoryTab categoryTab) {
-                try {
-                    java.lang.reflect.Field optionListField = YACLScreen.CategoryTab.class.getDeclaredField("optionList");
-                    optionListField.setAccessible(true);
-                    dev.isxander.yacl3.gui.WidgetAndType<?> widgetAndType = (dev.isxander.yacl3.gui.WidgetAndType<?>) optionListField.get(categoryTab);
-                    if (widgetAndType != null && widgetAndType.getType() instanceof OptionListWidget optionList) {
-                        for (OptionListWidget.Entry entry : optionList.children()) {
-                            if (entry instanceof OptionListWidget.OptionEntry optionEntry) {
-                                if (optionEntry.isMouseOver(mouseX, mouseY) || (optionEntry.isFocused() && !optionList.isMouseOver(mouseX, mouseY))) {
-                                    this.showBundle = bundleOptions.contains(optionEntry.option);
-                                    break;
-                                }
-                            }
-                        }
-                    }
-                } catch (Exception e) {
-                    // ignore reflection error if layout differs
-                }
-            }
-        }
+        boolean showBundle = bundlePreview.getAsBoolean();
 
-        // ── Centered slot position ──────────────────────────────────────────
         int slotPx = SLOT_SIZE * renderScale;
         int slotX  = x0 + (w - slotPx) / 2;
         int slotY  = y0 + (h - slotPx) / 2;
 
-        // ── Draw themed slot background sprite ──────────────────────────────
         GuiSprites.draw(graphics, SLOT_SPRITE, slotX, slotY, slotPx, slotPx);
 
-        // ── Item rendering (requires an active world for Item Component Registry binding) ──
         if (Minecraft.getInstance().level == null) {
             Font font = Minecraft.getInstance().font;
             Component label = Component.translatable("config.simpleshulkerpreview.ingameOnly");
@@ -138,45 +93,45 @@ public class PersistentPreviewWidget extends AbstractWidget {
         int itemScreenX = slotX + SLOT_PADDING * renderScale;
         int itemScreenY = slotY + SLOT_PADDING * renderScale;
 
-        // ── Scale matrix for magnified item rendering ───────────────────────
         var matrix = graphics.pose();
         matrix.pushMatrix();
-        matrix.translate(itemScreenX, itemScreenY);
-        matrix.scale(renderScale, renderScale);
+        try {
+            matrix.translate(itemScreenX, itemScreenY);
+            matrix.scale(renderScale, renderScale);
 
-        // Choose container type based on whether bundle settings are active
-        ItemStack containerStack = showBundle ? getPreviewBundle() : getPreviewShulker();
-        ItemIconRenderer.draw(graphics, containerStack, 0, 0);
+            // Choose container type based on whether bundle settings are active
+            ItemStack containerStack = showBundle ? getPreviewBundle() : getPreviewShulker();
+            ItemIconRenderer.draw(graphics, containerStack, 0, 0);
 
-        // ── Use the mod's own renderers for pixel-perfect overlays ───────────
-        if (!config.disableMod) {
-            ContainerManager containerManager = new ContainerManager(containerStack);
+            if (!config.disableMod) {
+                ContainerManager containerManager = new ContainerManager(containerStack);
 
-            // Icon overlay (delegates to IconRenderer)
-            if (config.showPreviewIcon) {
-                ItemStack displayStack = containerManager.getDisplayStack();
-                if (displayStack != null) {
-                    IconRenderer iconRenderer = new IconRenderer(
-                            containerManager, displayStack, 0, 0);
-                    iconRenderer.renderOptional(graphics);
+                // Icon overlay (delegates to IconRenderer)
+                if (config.showPreviewIcon) {
+                    ItemStack displayStack = containerManager.getDisplayStack();
+                    if (displayStack != null) {
+                        IconRenderer iconRenderer = new IconRenderer(
+                                containerManager, displayStack, 0, 0);
+                        iconRenderer.renderOptional(graphics);
+                    }
+                }
+
+                // Capacity bar needs two renderers:
+                // For bundles, the mod can only show vanilla capacity bar.
+                // For shulkers/other containers, use the customized capacity bar settings.
+                if (showBundle) {
+                    CapacityBarRenderer barRenderer = new CapacityBarRenderer(
+                            containerManager, containerStack, 0, 0, DEFAULT_CAPACITY_BAR_OPTIONS);
+                    barRenderer.renderDirect(graphics);
+                } else if (config.showCapacity) {
+                    CapacityBarRenderer barRenderer = new CapacityBarRenderer(
+                            containerManager, containerStack, 0, 0, config.capacityBarOptions);
+                    barRenderer.renderOptional(graphics);
                 }
             }
-
-            // Capacity bar needs two renderers:
-            // For bundles, the mod can only show vanilla capacity bar.
-            // For shulkers/other containers, use the customized capacity bar settings.
-            if (showBundle) {
-                CapacityBarRenderer barRenderer = new CapacityBarRenderer(
-                        containerManager, containerStack, 0, 0, DEFAULT_CAPACITY_BAR_OPTIONS);
-                barRenderer.renderDirect(graphics);
-            } else if (config.showCapacity) {
-                CapacityBarRenderer barRenderer = new CapacityBarRenderer(
-                        containerManager, containerStack, 0, 0, config.capacityBarOptions);
-                barRenderer.renderOptional(graphics);
-            }
+        } finally {
+            matrix.popMatrix();
         }
-
-        matrix.popMatrix();
     }
 
     /**
@@ -194,7 +149,7 @@ public class PersistentPreviewWidget extends AbstractWidget {
      * Populated with 1168 items total across 19 slots (out of 1728 max capacity)
      * to render the capacity bar as ~67.6% full.
      */
-    // ── Cached instances to avoid GC allocation churn per render frame ──
+    // Cache preview contents to avoid allocations on each frame.
     private ItemStack cachedShulker;
     private ItemStack cachedBundle;
 
@@ -252,6 +207,6 @@ public class PersistentPreviewWidget extends AbstractWidget {
 
     @Override
     protected void updateWidgetNarration(NarrationElementOutput out) {
-        // Visual-only preview — no narration required.
+        // The setting controls provide narration for this visual preview.
     }
 }

@@ -3,7 +3,7 @@
 ![GitHub release](https://img.shields.io/github/release/BVengo/simple-shulker-preview.svg)
 ![GitHub issues](https://img.shields.io/github/issues/BVengo/simple-shulker-preview.svg)
 
-Simple Shulker Preview is a small Fabric and NeoForge mod that displays an icon indicating the contents of a shulker. This icon appears on top of the shulker icon in inventory slots. It also works seamlessly with custom/modded shulkers and can display content preview icons on bundles, too.
+Simple Shulker Preview is a small Fabric and NeoForge mod that displays an icon indicating the contents of a shulker. This icon appears on top of the shulker icon in inventory slots. It also works with custom/modded shulkers and can display content preview icons on bundles, too.
 
 
 ![Example image](src/main/resources/assets/simpleshulkerpreview/example.png)
@@ -11,12 +11,13 @@ Simple Shulker Preview is a small Fabric and NeoForge mod that displays an icon 
 For other download pages, please see [CurseForge](https://www.curseforge.com/minecraft/mc-mods/simple-shulker-preview) or [Modrinth](https://modrinth.com/mod/simple-shulker-preview).
 
 ## Dependencies
-This mod requires [YetAnotherConfigLib (YACL) v3](https://modrinth.com/mod/yacl). Open the configuration through [ModMenu](https://www.curseforge.com/minecraft/mc-mods/modmenu) on Fabric or the mods list on NeoForge.
+This mod requires [BVengo ModCore](https://github.com/BVengo/bvengo-modcore). Open the configuration through [ModMenu](https://www.curseforge.com/minecraft/mc-mods/modmenu) on Fabric or the mods list on NeoForge.
 
 ## Configs
-I won't go through all the configs, since they've increased over time. A brief overview is as follows:
 
-![Config screen](src/main/resources/assets/simpleshulkerpreview/shulker-preview-general-screen.png)
+Existing YACL settings migrate automatically, with a backup of the original file.
+See [configuration and migration](docs/configuration.md).
+I won't go through all the configs, since they've increased over time. A brief overview is as follows:
 
 | **Option**                                | **Description**                                                                           |
 |-------------------------------------------|-------------------------------------------------------------------------------------------|
@@ -39,8 +40,8 @@ To further discuss or get notifications of new updates, check out my [Discord](h
 
 ## Running
 
-The `standalone` branch includes its rendering and UI helpers. ModCore is not
-required to build or run this branch. ModKit remains the build tooling.
+ModCore supplies configuration, rendering and UI components. ModKit supplies the
+build tooling. Build ModCore first using the same ModKit checkout.
 
 The 26.4 binary also supports 26.4.1 on Fabric. NeoForge 26.4.1 requires
 an upstream loader release.
@@ -49,7 +50,8 @@ Use Java 25 and the Gradle wrapper. Build the 26.1, 26.2, 26.3 and 26.4 baseline
 Fabric and NeoForge using the ModKit revision pinned in `.github/workflows/build.yml`:
 
 ```sh
-./gradlew -Pmodkit.includeBuild=/path/to/bvengo-modkit buildAll
+./gradlew -Pmodkit.includeBuild=/path/to/bvengo-modkit \
+    -Pmodcore.artifacts=/path/to/bvengo-modcore/build/libs buildAll
 ```
 
 Alternatively, use `-Pmodkit.repository=file:///path/to/maven-repository` with a

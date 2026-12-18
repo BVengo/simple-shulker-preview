@@ -1,7 +1,7 @@
 package dev.bvengo.simpleshulkerpreview;
 
 //? if neoforge {
-/*import dev.bvengo.simpleshulkerpreview.config.YaclScreenBuilder;
+/*import dev.bvengo.simpleshulkerpreview.config.PreviewConfigScreen;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -14,7 +14,7 @@ public final class NeoForgeSimpleShulkerPreview {
     public NeoForgeSimpleShulkerPreview(ModContainer container) {
         SimpleShulkerPreviewMod.bootstrap(FMLPaths.CONFIGDIR.get());
         container.registerExtensionPoint(IConfigScreenFactory.class,
-                (IConfigScreenFactory) (mod, parent) -> YaclScreenBuilder.createScreen(parent));
+                (IConfigScreenFactory) (mod, parent) -> new PreviewConfigScreen(parent));
     }
 }
 *///?}

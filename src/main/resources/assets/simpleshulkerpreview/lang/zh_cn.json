@@ -51,5 +51,17 @@
 	"config.simpleshulkerpreview.minStackSize.tooltip": "显示图标所需的最小堆叠大小。",
 	"config.simpleshulkerpreview.minStackCount.tooltip": "显示图标所需的最小部分堆叠组数。此项会与最小堆叠大小相乘。",
 	"config.simpleshulkerpreview.shulkerInventoryRows.tooltip": "潜影盒中的物品栏行数。会影响所有潜影盒的容量条。",
-	"config.simpleshulkerpreview.shulkerInventoryCols.tooltip": "潜影盒中的物品栏列数。会影响所有潜影盒的容量条。"
+	"config.simpleshulkerpreview.shulkerInventoryCols.tooltip": "潜影盒中的物品栏列数。会影响所有潜影盒的容量条。",
+	"config.simpleshulkerpreview.translateX.overrideBundle": "X轴偏移",
+	"config.simpleshulkerpreview.translateX.overrideBundle.tooltip": "图标的水平偏移量，从左至右。",
+	"config.simpleshulkerpreview.translateX.overrideStacked": "X轴偏移",
+	"config.simpleshulkerpreview.translateX.overrideStacked.tooltip": "图标的水平偏移量，从左至右。",
+	"config.simpleshulkerpreview.translateY.overrideBundle": "Y轴偏移",
+	"config.simpleshulkerpreview.translateY.overrideBundle.tooltip": "图标的垂直偏移量，从上至下。",
+	"config.simpleshulkerpreview.translateY.overrideStacked": "Y轴偏移",
+	"config.simpleshulkerpreview.translateY.overrideStacked.tooltip": "图标的垂直偏移量，从上至下。",
+	"config.simpleshulkerpreview.scale.overrideBundle": "缩放比例",
+	"config.simpleshulkerpreview.scale.overrideBundle.tooltip": "图标的缩放比例。",
+	"config.simpleshulkerpreview.scale.overrideStacked": "缩放比例",
+	"config.simpleshulkerpreview.scale.overrideStacked.tooltip": "图标的缩放比例。"
 }

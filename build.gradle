@@ -5,11 +5,34 @@ plugins {
 // Retain the existing dependency scopes and exclusions from the shared declarations.
 def clientDependencies = configurations.clientImplementation.dependencies
 def integrations = clientDependencies.findAll {
-    (it.group == 'com.terraformersmc' && it.name == 'modmenu') ||
-        (it.group == 'dev.isxander' && it.name == 'yet-another-config-lib')
+    (it.group == 'com.terraformersmc' && it.name == 'modmenu')
 }
 
 integrations.each { dependency ->
     clientDependencies.remove(dependency)
     dependencies.add('implementation', dependency)
+}
+
+dependencies {
+    testImplementation sourceSets.client.output
+    testImplementation files(sourceSets.client.compileClasspath)
+    testImplementation platform('org.junit:junit-bom:5.12.2')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
+    workingDir layout.buildDirectory.dir('test-runtime')
+
+    doFirst {
+        workingDir.mkdirs()
+    }
+}
+
+// Run the same migration used at startup against an explicit installation file.
+tasks.register('migrateConfig', JavaExec) {
+    classpath = sourceSets.client.runtimeClasspath
+    mainClass = 'dev.bvengo.simpleshulkerpreview.config.ConfigMigration'
+    providers.gradleProperty('configFile').orNull?.with { path -> args path }
 }

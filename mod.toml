@@ -14,7 +14,19 @@ vcs = "26.4-fabric"
 fabric_api = true
 annotations = { loaders = ["neoforge"] }
 modmenu = true
-yacl = true
+modcore = true
+
+[overrides.minecraft."26.1".dependencies]
+modcore = "0.2.0-mc26.1"
+
+[overrides.minecraft."26.2".dependencies]
+modcore = "0.2.0-mc26.2"
+
+[overrides.minecraft."26.3".dependencies]
+modcore = "0.2.0-mc26.3"
+
+[overrides.minecraft."26.4".dependencies]
+modcore = "0.2.0-mc26.4"
 
 [compatibility."26.1"]
 minecraft = ">=26.1 <=26.1.2"
@@ -55,7 +67,7 @@ modmenu = ["dev.bvengo.simpleshulkerpreview.ModMenuIntegration"]
 
 [metadata.fabric.depends]
 fabric-api = "*"
-yet_another_config_lib_v3 = ">=3.9.7"
+bvengomodcore = ">=0.2.0 <0.3.0"
 
 [metadata.fabric.recommends]
 modmenu = "*"
@@ -68,7 +80,7 @@ update_checker = true
 
 [metadata.mixins]
 package = "dev.bvengo.simpleshulkerpreview.mixin"
-client = ["DrawContextMixin", "ScreenAccessor"]
+client = ["DrawContextMixin"]
 
 [metadata.neoforge.depends]
-yet_another_config_lib_v3 = "[3.9.7,)"
+bvengomodcore = "[0.2.0,0.3.0)"

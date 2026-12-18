@@ -1,7 +1,7 @@
 package dev.bvengo.simpleshulkerpreview;
 
 //? if fabric {
-import dev.bvengo.simpleshulkerpreview.config.YaclScreenBuilder;
+import dev.bvengo.simpleshulkerpreview.config.PreviewConfigScreen;
 import com.terraformersmc.modmenu.api.ConfigScreenFactory;
 import com.terraformersmc.modmenu.api.ModMenuApi;
 
@@ -11,7 +11,7 @@ import com.terraformersmc.modmenu.api.ModMenuApi;
 public class ModMenuIntegration implements ModMenuApi {
     @Override
     public ConfigScreenFactory<?> getModConfigScreenFactory() {
-        return YaclScreenBuilder::createScreen;
+        return PreviewConfigScreen::new;
     }
 }
 //?}

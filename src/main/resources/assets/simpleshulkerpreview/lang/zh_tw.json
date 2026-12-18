@@ -51,5 +51,17 @@
 	"config.simpleshulkerpreview.minStackSize.tooltip": "顯示圖示所需的最小堆疊大小。",
 	"config.simpleshulkerpreview.minStackCount.tooltip": "顯示圖示所需的最小部分堆疊數量。最小堆疊大小的倍數。",
 	"config.simpleshulkerpreview.shulkerInventoryRows.tooltip": "text.autoconfig.simpleshulkerpreview.option.shulkerInventoryOptions.shulkerInventoryRows.@Tooltip",
-	"config.simpleshulkerpreview.shulkerInventoryCols.tooltip": "text.autoconfig.simpleshulkerpreview.option.shulkerInventoryOptions.shulkerInventoryCols.@Tooltip"
+	"config.simpleshulkerpreview.shulkerInventoryCols.tooltip": "text.autoconfig.simpleshulkerpreview.option.shulkerInventoryOptions.shulkerInventoryCols.@Tooltip",
+	"config.simpleshulkerpreview.translateX.overrideBundle": "X 偏移量",
+	"config.simpleshulkerpreview.translateX.overrideBundle.tooltip": "圖示的水平偏移量，從左到右。",
+	"config.simpleshulkerpreview.translateX.overrideStacked": "X 偏移量",
+	"config.simpleshulkerpreview.translateX.overrideStacked.tooltip": "圖示的水平偏移量，從左到右。",
+	"config.simpleshulkerpreview.translateY.overrideBundle": "Y 偏移量",
+	"config.simpleshulkerpreview.translateY.overrideBundle.tooltip": "圖示的垂直偏移量，從上到下。",
+	"config.simpleshulkerpreview.translateY.overrideStacked": "Y 偏移量",
+	"config.simpleshulkerpreview.translateY.overrideStacked.tooltip": "圖示的垂直偏移量，從上到下。",
+	"config.simpleshulkerpreview.scale.overrideBundle": "縮放比例",
+	"config.simpleshulkerpreview.scale.overrideBundle.tooltip": "圖示的縮放比例。",
+	"config.simpleshulkerpreview.scale.overrideStacked": "縮放比例",
+	"config.simpleshulkerpreview.scale.overrideStacked.tooltip": "圖示的縮放比例。"
 }
