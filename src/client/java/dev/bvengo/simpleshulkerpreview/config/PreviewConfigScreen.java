@@ -1,5 +1,6 @@
 package dev.bvengo.simpleshulkerpreview.config;
 
+import dev.bvengo.modcore.client.compat.TextComponents;
 import dev.bvengo.modcore.client.config.ConfigCategory;
 import dev.bvengo.modcore.client.config.ConfigEditorScreen;
 import dev.bvengo.modcore.client.config.ConfigGroup;
@@ -108,7 +109,7 @@ public final class PreviewConfigScreen extends ConfigEditorScreen {
                 ConfigOption.integer(PREFIX + "translateY" + suffix, () -> config.translateY,
                         value -> config.translateY = value, defaults.translateY, 0, 16, enabled),
                 ConfigOption.integer(PREFIX + "scale" + suffix, () -> config.scale,
-                        value -> config.scale = value, defaults.scale, 1, 16, enabled));
+                        value -> config.scale = value, defaults.scale, 0, 16, enabled));
     }
 
     private static ConfigGroup group(String key, boolean collapsed, List<ConfigOption<?>> options) {
@@ -131,6 +132,6 @@ public final class PreviewConfigScreen extends ConfigEditorScreen {
     }
 
     private static Component text(String key) {
-        return Component.translatable(PREFIX + key);
+        return TextComponents.translatable(PREFIX + key);
     }
 }

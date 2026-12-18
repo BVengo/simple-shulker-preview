@@ -4,14 +4,12 @@ import dev.bvengo.simpleshulkerpreview.SimpleShulkerPreviewMod;
 import dev.bvengo.simpleshulkerpreview.config.CapacityBarOptions;
 import dev.bvengo.simpleshulkerpreview.container.ContainerManager;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.util.ARGB;
-import net.minecraft.util.CommonColors;
 import net.minecraft.world.item.ItemStack;
 
 public class CapacityBarRenderer {
     // Taken from BundleItem.java
-    private static final int FULL_ITEM_BAR_COLOR = ARGB.colorFromFloat(1.0F, 1.0F, 0.33F, 0.33F);
-    private static final int ITEM_BAR_COLOR = ARGB.colorFromFloat(1.0F, 0.44F, 0.53F, 1.0F);
+    private static final int FULL_ITEM_BAR_COLOR = 0xFFFF5454;
+    private static final int ITEM_BAR_COLOR = 0xFF7087FF;
 
     ItemStack stack;
     int stackX;
@@ -104,11 +102,11 @@ public class CapacityBarRenderer {
 
     protected void render(GuiGraphicsExtractor context) {
         if(configs.displayShadow) {
-            context.fill(xBackgroundStart, yBackgroundStart, xBackgroundEnd, yBackgroundEnd, CommonColors.BLACK);
+            context.fill(xBackgroundStart, yBackgroundStart, xBackgroundEnd, yBackgroundEnd, 0xFF000000);
         }
 
         int colour = capacity >= 1.0f ? FULL_ITEM_BAR_COLOR : ITEM_BAR_COLOR;
-        context.fill(xCapacityStart, yCapacityStart, xCapacityEnd, yCapacityEnd, ARGB.opaque(colour));
+        context.fill(xCapacityStart, yCapacityStart, xCapacityEnd, yCapacityEnd, colour);
     }
 
     public void renderOptional(GuiGraphicsExtractor context) {

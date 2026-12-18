@@ -66,6 +66,7 @@ public final class ConfigMigration {
         }
 
         JsonObject defaults = GSON.toJsonTree(new ConfigOptions()).getAsJsonObject();
+        LegacyConfigMigration.apply(source);
         normalise(source, defaults, "");
         source.addProperty("schemaVersion", SCHEMA_VERSION);
         return source;
@@ -118,7 +119,7 @@ public final class ConfigMigration {
         if (defaultValue.isNumber() && primitive.isNumber()) {
             try {
                 int number = primitive.getAsBigDecimal().intValueExact();
-                int minimum = path.endsWith("translateX") || path.endsWith("translateY") ? 0 : 1;
+                int minimum = path.endsWith("translateX") || path.endsWith("translateY") || path.endsWith("scale") ? 0 : 1;
                 int maximum = path.equals("stackSizeOptions.minStackCount") ? 27
                         : path.startsWith("stackSizeOptions.") || path.startsWith("shulkerInventoryOptions.") ? 64 : 16;
                 if (number >= minimum && number <= maximum) {

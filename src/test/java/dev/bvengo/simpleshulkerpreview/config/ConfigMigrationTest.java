@@ -12,7 +12,6 @@ import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -29,7 +28,7 @@ class ConfigMigrationTest {
             Path file = directory.resolve(snakeCase ? "snake.json" : "camel.json");
             JsonObject legacy = expected.deepCopy();
             if (snakeCase) {
-                for (JsonElement value : legacy.asMap().values()) {
+                for (JsonElement value : legacy.entrySet().stream().map(Map.Entry::getValue).toList()) {
                     if (value.isJsonObject()) {
                         renameNestedKeys(value.getAsJsonObject());
                     }
@@ -137,7 +136,7 @@ class ConfigMigrationTest {
         JsonObject renamed = new JsonObject();
         object.entrySet().forEach(entry -> renamed.add(entry.getKey()
                 .replaceAll("([a-z0-9])([A-Z])", "$1_$2").toLowerCase(java.util.Locale.ROOT), entry.getValue()));
-        object.asMap().clear();
+        new java.util.ArrayList<>(object.keySet()).forEach(object::remove);
         renamed.entrySet().forEach(entry -> object.add(entry.getKey(), entry.getValue()));
     }
 }

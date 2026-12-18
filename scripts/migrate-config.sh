@@ -17,4 +17,5 @@ esac
 project_directory=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 
 exec "$project_directory/gradlew" -p "$project_directory" \
+    -Pmodkit.targets=26.4-fabric \
     :26.4-fabric:migrateConfig "-PconfigFile=$config_file" "$@"

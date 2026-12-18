@@ -1,20 +1,17 @@
 package dev.bvengo.simpleshulkerpreview.container;
 
+import dev.bvengo.simpleshulkerpreview.compat.ItemData;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.alchemy.PotionContents;
-import net.minecraft.world.item.component.ResolvableProfile;
 import dev.bvengo.simpleshulkerpreview.SimpleShulkerPreviewMod;
 import dev.bvengo.simpleshulkerpreview.config.CustomNameOption;
 
@@ -128,14 +125,14 @@ public class ItemStackManager {
     public static ItemStack getItemFromCustomName(ItemStack itemStack) {
         if(SimpleShulkerPreviewMod.CONFIGS.customName == CustomNameOption.NEVER) return null;
 
-        Component customName = itemStack.getComponents().get(DataComponents.CUSTOM_NAME);
+        Component customName = ItemData.customName(itemStack);
         if(customName == null) return null;
 
         Identifier itemId = Identifier.tryParse(customName.getString());
         // Note: Invalid custom names still return `minecraft:<customName>`, so we need to check the item instead of the ID
         if(itemId == null) return null;
 
-        Item item = BuiltInRegistries.ITEM.getValue(itemId);
+        Item item = ItemData.item(itemId);
         if(item.equals(Items.AIR)) return null;  // Check for invalid item
 
         return new ItemStack(item);
@@ -148,10 +145,7 @@ public class ItemStackManager {
      * @return A String indicating with the head ID. If missing, returns null.
      */
     private static String getSkullName(ItemStack itemStack) {
-        ResolvableProfile profileComponent = itemStack.get(DataComponents.PROFILE);
-        if(profileComponent == null) return null;
-
-        return(profileComponent.name().orElse(null));
+        return ItemData.skullName(itemStack);
     }
 
 	/**
@@ -161,9 +155,6 @@ public class ItemStackManager {
 	 * @return A String indicating the potion type. If missing, returns null.
 	 */
 	private static String getPotionType(ItemStack itemStack) {
-		PotionContents potionComponent = itemStack.get(DataComponents.POTION_CONTENTS);
-		if(potionComponent == null) return null;
-
-		return potionComponent.getName("").getString();
+        return ItemData.potionName(itemStack);
 	}
 }

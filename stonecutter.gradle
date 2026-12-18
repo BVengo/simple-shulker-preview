@@ -3,3 +3,33 @@ plugins {
 }
 
 stonecutter.active '26.4-fabric'
+
+
+stonecutter.parameters {
+    if (eval(current.version, '<1.19.3')) {
+        replacements.string(true) {
+            replace('protected void updateWidgetNarration(', 'public void updateNarration(')
+        }
+    }
+    if (eval(current.version, '<1.21.11')) {
+        replacements.string(true) {
+            replace('Identifier', 'ResourceLocation')
+        }
+    }
+    if (eval(current.version, '<26.1')) {
+        replacements.string(true) {
+            if (eval(current.version, '<1.20')) {
+                replace('import net.minecraft.client.gui.GuiGraphicsExtractor;', 'import dev.bvengo.modcore.client.render.LegacyGuiGraphics;')
+                replace('GuiGraphicsExtractor', 'LegacyGuiGraphics')
+            } else {
+                replace('GuiGraphicsExtractor', 'GuiGraphics')
+            }
+            replace('extractWidgetRenderState', eval(current.version, '<1.19.4') ? 'renderButton' : 'renderWidget')
+            if (eval(current.version, '>=1.20')) {
+                replace('.text(', '.drawString(')
+            }
+            replace(';itemBar(', ';renderItemBar(')
+            replace('"itemDecorations(', '"renderItemDecorations(')
+        }
+    }
+}

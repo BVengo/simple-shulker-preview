@@ -1,5 +1,7 @@
 package dev.bvengo.simpleshulkerpreview;
 
+import dev.bvengo.modcore.client.compat.ResourceIds;
+import dev.bvengo.modcore.client.compat.TextComponents;
 import com.google.gson.JsonParseException;
 import dev.bvengo.simpleshulkerpreview.config.ConfigOptions;
 import dev.bvengo.simpleshulkerpreview.config.ConfigMigration;
@@ -36,8 +38,8 @@ public final class SimpleShulkerPreviewMod {
         } catch (IOException | JsonParseException exception) {
             throw new IllegalStateException("Cannot load " + configPath() + ". The existing file has been preserved.", exception);
         }
-        ConfigScreenRegistry.register(Identifier.fromNamespaceAndPath(MOD_ID, "config"),
-                Component.translatable("config.simpleshulkerpreview.title"), PreviewConfigScreen::new);
+        ConfigScreenRegistry.register(ResourceIds.of(MOD_ID, "config"),
+                TextComponents.translatable("config.simpleshulkerpreview.title"), PreviewConfigScreen::new);
         LOGGER.info("{} loaded.", LOGGER.getName());
     }
 

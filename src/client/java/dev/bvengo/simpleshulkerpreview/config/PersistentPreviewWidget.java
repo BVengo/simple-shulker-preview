@@ -1,8 +1,12 @@
 package dev.bvengo.simpleshulkerpreview.config;
 
+import dev.bvengo.modcore.client.compat.ResourceIds;
+import dev.bvengo.modcore.client.compat.TextComponents;
+import dev.bvengo.modcore.client.compat.WidgetGeometry;
 import dev.bvengo.simpleshulkerpreview.container.ContainerManager;
 import dev.bvengo.simpleshulkerpreview.positioners.CapacityBarRenderer;
 import dev.bvengo.simpleshulkerpreview.positioners.IconRenderer;
+import dev.bvengo.simpleshulkerpreview.client.render.ContainerOverlayRenderer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -10,16 +14,13 @@ import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import dev.bvengo.modcore.client.render.GuiSprites;
 import dev.bvengo.modcore.client.render.ItemIconRenderer;
-import dev.bvengo.simpleshulkerpreview.compat.BundleCompat;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.component.ItemContainerContents;
-
+import dev.bvengo.simpleshulkerpreview.compat.ContainerData;
+import dev.bvengo.simpleshulkerpreview.compat.ItemData;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BooleanSupplier;
@@ -46,14 +47,14 @@ public class PersistentPreviewWidget extends AbstractWidget {
     private static final int SLOT_PADDING =  1;
     private static final int SLOT_SIZE    = ITEM_SIZE + SLOT_PADDING * 2; // 18
 
-    private static final Identifier SLOT_SPRITE = Identifier.parse("container/slot");
+    private static final Identifier SLOT_SPRITE = ResourceIds.parse("container/slot");
     private static final int TEXT_DIMMED        = 0x80AAAAAA;
 
     private static final CapacityBarOptions DEFAULT_CAPACITY_BAR_OPTIONS = new CapacityBarOptions();
 
     public PersistentPreviewWidget(int x, int y, int width, int height,
                                    ConfigOptions config, int renderScale) {
-        super(x, y, width, height, Component.empty());
+        super(x, y, width, height, TextComponents.empty());
         this.config      = config;
         this.renderScale = renderScale;
     }
@@ -66,11 +67,17 @@ public class PersistentPreviewWidget extends AbstractWidget {
     @Override
     //? if >=26.4 {
     public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
-    //?} else {
+    //?} else if >=1.20 {
     /*public void extractWidgetRenderState(GuiGraphicsExtractor graphics,
                                          int mouseX, int mouseY, float delta) {
+    *///?} else {
+    /*public void extractWidgetRenderState(com.mojang.blaze3d.vertex.PoseStack pose, int mouseX, int mouseY, float delta) {
+        dev.bvengo.modcore.client.render.LegacyGuiGraphics graphics = new dev.bvengo.modcore.client.render.LegacyGuiGraphics(pose);
     *///?}
-        int x0 = getX(), y0 = getY(), w = getWidth(), h = getHeight();
+        int x0 = WidgetGeometry.x(this);
+        int y0 = WidgetGeometry.y(this);
+        int w = getWidth();
+        int h = getHeight();
 
         boolean showBundle = bundlePreview.getAsBoolean();
 
@@ -82,7 +89,7 @@ public class PersistentPreviewWidget extends AbstractWidget {
 
         if (Minecraft.getInstance().level == null) {
             Font font = Minecraft.getInstance().font;
-            Component label = Component.translatable("config.simpleshulkerpreview.ingameOnly");
+            Component label = TextComponents.translatable("config.simpleshulkerpreview.ingameOnly");
             int labelWidth = font.width(label);
             int labelX = x0 + (w - labelWidth) / 2;
             int labelY = slotY + slotPx + 4;
@@ -94,43 +101,35 @@ public class PersistentPreviewWidget extends AbstractWidget {
         int itemScreenY = slotY + SLOT_PADDING * renderScale;
 
         var matrix = graphics.pose();
+        //? if >=1.21.6 {
         matrix.pushMatrix();
+        //?} else {
+        /*matrix.pushPose();
+        *///?}
         try {
+            //? if >=1.21.6 {
             matrix.translate(itemScreenX, itemScreenY);
             matrix.scale(renderScale, renderScale);
+            //?} else {
+            /*matrix.translate(itemScreenX, itemScreenY, 0);
+            matrix.scale(renderScale, renderScale, 1);
+            *///?}
 
             // Choose container type based on whether bundle settings are active
             ItemStack containerStack = showBundle ? getPreviewBundle() : getPreviewShulker();
             ItemIconRenderer.draw(graphics, containerStack, 0, 0);
 
-            if (!config.disableMod) {
-                ContainerManager containerManager = new ContainerManager(containerStack);
-
-                // Icon overlay (delegates to IconRenderer)
-                if (config.showPreviewIcon) {
-                    ItemStack displayStack = containerManager.getDisplayStack();
-                    if (displayStack != null) {
-                        IconRenderer iconRenderer = new IconRenderer(
-                                containerManager, displayStack, 0, 0);
-                        iconRenderer.renderOptional(graphics);
-                    }
-                }
-
-                // Capacity bar needs two renderers:
-                // For bundles, the mod can only show vanilla capacity bar.
-                // For shulkers/other containers, use the customized capacity bar settings.
-                if (showBundle) {
-                    CapacityBarRenderer barRenderer = new CapacityBarRenderer(
-                            containerManager, containerStack, 0, 0, DEFAULT_CAPACITY_BAR_OPTIONS);
-                    barRenderer.renderDirect(graphics);
-                } else if (config.showCapacity) {
-                    CapacityBarRenderer barRenderer = new CapacityBarRenderer(
-                            containerManager, containerStack, 0, 0, config.capacityBarOptions);
-                    barRenderer.renderOptional(graphics);
-                }
+            ContainerOverlayRenderer.draw(graphics, containerStack, 0, 0);
+            if (showBundle && !config.disableMod) {
+                ContainerManager container = new ContainerManager(containerStack);
+                new CapacityBarRenderer(container, containerStack, 0, 0, DEFAULT_CAPACITY_BAR_OPTIONS).renderDirect(graphics);
             }
         } finally {
+            //? if >=1.21.6 {
             matrix.popMatrix();
+            //?} else {
+            /*matrix.popPose();
+            *///?}
         }
     }
 
@@ -168,7 +167,7 @@ public class PersistentPreviewWidget extends AbstractWidget {
     }
 
     private ItemStack createPreviewShulker() {
-        Item whiteShulker = BuiltInRegistries.ITEM.getValue(Identifier.parse("white_shulker_box"));
+        Item whiteShulker = ItemData.item(ResourceIds.parse("white_shulker_box"));
         Item shulkerItem = (whiteShulker != null && !whiteShulker.equals(Items.AIR)) ? whiteShulker : Items.SHULKER_BOX;
         ItemStack shulker = new ItemStack(shulkerItem);
 
@@ -178,7 +177,7 @@ public class PersistentPreviewWidget extends AbstractWidget {
         addStacks(items, Items.EMERALD,     16, 1);  // 16 Emeralds (1 partial stack) -> LEAST
         addStacks(items, Items.OAK_PLANKS,  64, 5);  // 320 Oak Planks (5 full stacks) -> LAST
 
-        shulker.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(items));
+        ContainerData.fillShulker(shulker, items);
         return shulker;
     }
 
@@ -201,7 +200,7 @@ public class PersistentPreviewWidget extends AbstractWidget {
                 new ItemStack(Items.EMERALD,      2),
                 new ItemStack(Items.OAK_PLANKS,  10)
         );
-        bundle.set(DataComponents.BUNDLE_CONTENTS, BundleCompat.createBundleContents(items));
+        ContainerData.fillBundle(bundle, items);
         return bundle;
     }
 
