@@ -9,4 +9,4 @@ jobs:
     uses: BVengo/bvengo-modkit/.github/workflows/consumer-build.yml@c91f2ce2590d8ed5ccbd8e33ba270ce2e398b518
     with:
       modkit-ref: c91f2ce2590d8ed5ccbd8e33ba270ce2e398b518
-      modcore-ref: ae2c8b4ecc6a9764ad4b94dd06d5307c9c033c9b
+      modcore-ref: 4c336c5bb2675af2db6c5d505ab040090c4bebfb
