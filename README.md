@@ -43,12 +43,11 @@ To further discuss or get notifications of new updates, check out my [Discord](h
 ModCore supplies configuration, rendering and UI components. ModKit supplies the
 build tooling. Build ModCore first using the same ModKit checkout.
 
-The 26.4 binary also supports 26.4.1 on Fabric. NeoForge 26.4.1 requires
-an upstream loader release.
+See [mod.toml](mod.toml) for supported Minecraft versions, loaders and required
+dependency versions.
 
 Use Java 25 and the Gradle wrapper with the ModKit and ModCore source revisions
-pinned in `.github/workflows/build.yml`. The matrix covers Fabric baselines from
-1.18 through 1.21.11 and both loaders for 26.1, 26.2, 26.3 and 26.4:
+pinned in `.github/workflows/build.yml`.
 
 ```sh
 ./gradlew -Pmodkit.includeBuild=/path/to/bvengo-modkit \
@@ -56,10 +55,7 @@ pinned in `.github/workflows/build.yml`. The matrix covers Fabric baselines from
 ```
 
 Alternatively, use `-Pmodkit.repository=file:///path/to/maven-repository` with a
-repository containing the same ModKit revision. Installable JARs are in `build/libs`. Historical targets remain Fabric-only.
-The 26.x baselines each produce a combined Fabric/NeoForge JAR.
+repository containing the same ModKit revision. Installable JARs are in `build/libs`.
 
-Install a separate [BVengo ModCore](https://modrinth.com/mod/bvengo-modcore) 0.2.x
-JAR matching the Minecraft version. Public releases currently provide ModCore
-0.1.0 through 26.3. The required 0.2.0 builds, including 26.4 and historical
-targets, still require publication.
+Install a separate [BVengo ModCore](https://modrinth.com/mod/bvengo-modcore)
+JAR matching the Minecraft version and dependency requirements in `mod.toml`.
