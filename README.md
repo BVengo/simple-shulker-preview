@@ -3,7 +3,7 @@
 ![GitHub release](https://img.shields.io/github/release/BVengo/simple-shulker-preview.svg)
 ![GitHub issues](https://img.shields.io/github/issues/BVengo/simple-shulker-preview.svg)
 
-Simple Shulker Preview is a small Fabric mod that displays an icon indicating the contents of a shulker. This icon appears on top of the shulker icon in inventory slots. It also works seamlessly with custom/modded shulkers and can display content preview icons on bundles, too.
+Simple Shulker Preview is a small Fabric and NeoForge mod that displays an icon indicating the contents of a shulker. This icon appears on top of the shulker icon in inventory slots. It also works with custom/modded shulkers and can display content preview icons on bundles, too.
 
 
 ![Example image](src/main/resources/assets/simpleshulkerpreview/example.png)
@@ -11,12 +11,13 @@ Simple Shulker Preview is a small Fabric mod that displays an icon indicating th
 For other download pages, please see [CurseForge](https://www.curseforge.com/minecraft/mc-mods/simple-shulker-preview) or [Modrinth](https://modrinth.com/mod/simple-shulker-preview).
 
 ## Dependencies
-This mod requires [YetAnotherConfigLib (YACL) v3](https://modrinth.com/mod/yacl) to manage configurations, and [ModMenu](https://www.curseforge.com/minecraft/mc-mods/modmenu) to access the config screen in-game.
+This mod requires [BVengo ModCore](https://github.com/BVengo/bvengo-modcore). Open the configuration through [ModMenu](https://www.curseforge.com/minecraft/mc-mods/modmenu) on Fabric or the mods list on NeoForge.
 
 ## Configs
-I won't go through all the configs, since they've increased over time. A brief overview is as follows:
 
-![Config screen](src/main/resources/assets/simpleshulkerpreview/shulker-preview-general-screen.png)
+Existing YACL settings migrate automatically, with a backup of the original file.
+See [configuration and migration](docs/configuration.md).
+I won't go through all the configs, since they've increased over time. A brief overview is as follows:
 
 | **Option**                                | **Description**                                                                           |
 |-------------------------------------------|-------------------------------------------------------------------------------------------|
@@ -36,3 +37,25 @@ Contributions and suggestions are always welcome! Please limit all issues to onl
 
 
 To further discuss or get notifications of new updates, check out my [Discord](https://discord.gg/gyTa5v7kKk). If you like what I do, consider supporting me on Ko-Fi! [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/C0C7DZ3FB)
+
+## Running
+
+ModCore supplies configuration, rendering and UI components. ModKit supplies the
+build tooling. Build ModCore first using the same ModKit checkout.
+
+See [mod.toml](mod.toml) for supported Minecraft versions, loaders and required
+dependency versions.
+
+Use Java 25 and the Gradle wrapper with the ModKit and ModCore source revisions
+pinned in `.github/workflows/build.yml`.
+
+```sh
+./gradlew -Pmodkit.includeBuild=/path/to/bvengo-modkit \
+    -Pmodcore.artifacts=/path/to/bvengo-modcore/build/libs buildAll
+```
+
+Alternatively, use `-Pmodkit.repository=file:///path/to/maven-repository` with a
+repository containing the same ModKit revision. Installable JARs are in `build/libs`.
+
+Install a separate [BVengo ModCore](https://modrinth.com/mod/bvengo-modcore)
+JAR matching the Minecraft version and dependency requirements in `mod.toml`.

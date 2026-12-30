@@ -1,91 +1,38 @@
 plugins {
-	id 'net.fabricmc.fabric-loom' version "${loom_version}"
-	id 'maven-publish'
+    id 'dev.bvengo.modkit.target'
 }
 
-version = project.mod_version
-group = project.maven_group
-
-base {
-	archivesName = project.archives_base_name
+// Retain the existing dependency scopes and exclusions from the shared declarations.
+def clientDependencies = configurations.clientImplementation.dependencies
+def integrations = clientDependencies.findAll {
+    (it.group == 'com.terraformersmc' && it.name == 'modmenu')
 }
 
-repositories {
-	// Add repositories to retrieve artifacts from in here.
-	// You should only use this when depending on other mods because
-	// Loom adds the essential maven repositories to download Minecraft and libraries from automatically.
-	// See https://docs.gradle.org/current/userguide/declaring_repositories.html
-	// for more information about repositories.
-	maven { url = "https://api.modrinth.com/maven" }  // Modrinth
-	maven { url = "https://maven.terraformersmc.com/releases/" }  // Mod Menu
-	maven { url = "https://maven.isxander.dev/releases" } // YACL
+integrations.each { dependency ->
+    clientDependencies.remove(dependency)
+    dependencies.add('implementation', dependency)
 }
 
 dependencies {
-	// To change the versions see the gradle.properties file
-	minecraft "com.mojang:minecraft:${project.minecraft_version}"
-	
-	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
-
-	// Fabric API. This is technically optional, but you probably want it anyway.
-	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
-
-	// Tells Gradle to use mod menu
-	implementation "com.terraformersmc:modmenu:${project.modmenu_version}", {
-		exclude module: 'fabric-api'
-	}
-	
-	// Tells Gradle to use YACL
-	implementation "dev.isxander:yet-another-config-lib:${project.yacl_version}", {
-		exclude module: 'fabric-api'
-	}
+    testImplementation sourceSets.client.output
+    testImplementation files(sourceSets.client.compileClasspath)
+    testImplementation platform('org.junit:junit-bom:5.12.2')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
-processResources {
-	inputs.property "version", project.version
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
+    workingDir layout.buildDirectory.dir('test-runtime')
 
-	def modVersion = project.version
-	filesMatching("fabric.mod.json") {
-		expand "version": modVersion
-	}
+    doFirst {
+        workingDir.mkdirs()
+    }
 }
 
-tasks.withType(JavaCompile).configureEach {
-	it.options.release = 25
-}
-
-java {
-	// Loom will automatically attach sourcesJar to a RemapSourcesJar task and to the "build" task
-	// if it is present.
-	// If you remove this line, sources will not be generated.
-	withSourcesJar()
-
-	toolchain {
-		languageVersion = JavaLanguageVersion.of(25)
-	}
-}
-
-jar {
-	def archivesBaseName = project.base.archivesName.get()
-	from("LICENSE") {
-		rename { "${it}_${archivesBaseName}"}
-	}
-}
-
-// configure the maven publication
-publishing {
-	publications {
-		create("mavenJava", MavenPublication) {
-			artifactId = project.archives_base_name
-			from components.java
-		}
-	}
-
-	// See https://docs.gradle.org/current/userguide/publishing_maven.html for information on how to set up publishing.
-	repositories {
-		// Add repositories to publish to here.
-		// Notice: This block does NOT have the same function as the block in the top level.
-		// The repositories here will be used for publishing your artifact, not for
-		// retrieving dependencies.
-	}
+// Run the same migration used at startup against an explicit installation file.
+tasks.register('migrateConfig', JavaExec) {
+    classpath = sourceSets.client.runtimeClasspath
+    mainClass = 'dev.bvengo.simpleshulkerpreview.config.ConfigMigration'
+    providers.gradleProperty('configFile').orNull?.with { path -> args path }
 }
